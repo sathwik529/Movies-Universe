@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Language Preference</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="pref-page">
+<h1>Choose Your Preferred Languages</h1>
+<p>Select one or more languages</p>
+
+<form method="POST">
+<div class="pref-grid">
+<label class="pref-card">
+<input type="checkbox" name="languages" value="English">
+<span>English</span>
+</label>
+
+<label class="pref-card">
+<input type="checkbox" name="languages" value="Telugu">
+<span>తెలుగు</span>
+</label>
+
+<label class="pref-card">
+<input type="checkbox" name="languages" value="Hindi">
+<span>हिन्दी</span>
+</label>
+
+<label class="pref-card">
+<input type="checkbox" name="languages" value="Tamil">
+<span>தமிழ்</span>
+</label>
+
+<label class="pref-card">
+<input type="checkbox" name="languages" value="Malayalam">
+<span>മലയാളം</span>
+</label>
+
+<label class="pref-card">
+<input type="checkbox" name="languages" value="Kannada">
+<span>ಕನ್ನಡ</span>
+</label>
+
+<label class="pref-card">
+<input type="checkbox" name="languages" value="Korean">
+<span>한국인</span>
+</label>
+
+<label class="pref-card">
+<input type="checkbox" name="languages" value="Japanese">
+<span>日本語</span>
+</label>
+
+<label class="pref-card">
+<input type="checkbox" name="languages" value="Chinese">
+<span>中国人</span>
+</label>
+
+</div>
+<button class="pref-submit">Submit</button>
+</form>
+</div>
+</body>
+</html>

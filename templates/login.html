@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sign In</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="auth-container">
+
+<div class="auth-box">
+
+<div class="auth-tabs">
+<button onclick="showLogin()" id="loginTab" class="active-tab" type="button">LOGIN</button>
+<button onclick="showRegister()" id="registerTab" type="button">REGISTER</button>
+</div>
+
+<form method="POST" action="/login" id="loginForm" class="auth-form">
+
+<div class="input-group">
+<i data-lucide="user-round"></i>
+<input type="text" name="identifier" placeholder="User ID / Email / Phone Number" required>
+</div>
+
+<div class="input-group">
+<i data-lucide="lock"></i>
+<input type="password" name="password" id="loginPassword" placeholder="Password" required>
+<i data-lucide="eye" class="eye-icon" onclick="togglePassword('loginPassword', this)"></i>
+</div>
+
+<button class="auth-submit">LOGIN</button>
+
+{% if login_error %}
+<p class="error-msg">{{login_error}}</p>
+{% endif %}
+
+</form>
+
+
+<form method="POST" action="/register" id="registerForm" class="auth-form hidden">
+
+<div class="input-group">
+<i data-lucide="user"></i>
+<input type="text" name="name" placeholder="Full Name" required>
+</div>
+
+<div class="input-group">
+<i data-lucide="id-card"></i>
+<input type="text" name="user_id" placeholder="Create User ID" required>
+</div>
+
+<div class="input-group">
+<i data-lucide="mail"></i>
+<input type="email" name="email" placeholder="Email" required>
+</div>
+
+<div class="input-group">
+<i data-lucide="smartphone"></i>
+<input type="text" name="phone" placeholder="+91 Phone Number" required>
+</div>
+
+<div class="input-group">
+<i data-lucide="lock"></i>
+<input type="password" name="password" id="registerPassword" placeholder="Create Password" required>
+<i data-lucide="eye" class="eye-icon" onclick="togglePassword('registerPassword', this)"></i>
+</div>
+
+<button class="auth-submit">REGISTER</button>
+
+{% if register_error %}
+<p class="error-msg">{{register_error}}</p>
+{% endif %}
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+function showLogin(){
+document.getElementById("loginForm").classList.remove("hidden");
+document.getElementById("registerForm").classList.add("hidden");
+document.getElementById("loginTab").classList.add("active-tab");
+document.getElementById("registerTab").classList.remove("active-tab");
+}
+
+function showRegister(){
+document.getElementById("registerForm").classList.remove("hidden");
+document.getElementById("loginForm").classList.add("hidden");
+document.getElementById("registerTab").classList.add("active-tab");
+document.getElementById("loginTab").classList.remove("active-tab");
+}
+
+function togglePassword(inputId, icon){
+let input = document.getElementById(inputId);
+
+if(input.type === "password"){
+input.type = "text";
+icon.setAttribute("data-lucide", "eye-off");
+}
+else{
+input.type = "password";
+icon.setAttribute("data-lucide", "eye");
+}
+
+lucide.createIcons();
+}
+
+lucide.createIcons();
+</script>
+
+</body>
+</html>

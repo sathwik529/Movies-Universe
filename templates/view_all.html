@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>{{ section_name }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+</head>
+<body>
+<div class="search-page">
+<a href="/" class="search-back-btn">
+<i data-lucide="arrow-left"></i>
+Back
+</a>
+<section class="search-section">
+<h2>{{ section_name }}</h2>
+<div class="poster-search-grid">
+{% for movie in movies %}
+<div class="search-poster-card">
+<a href="{{ url_for('movie_detail', title=movie.title) }}">
+<img src="{{ movie.poster }}">
+</a>
+<div class="ott-hover-card">
+<img src="{{ movie.backdrop or movie.poster }}" class="ott-hover-img">
+<div class="ott-hover-content">
+<div class="ott-title-row">
+<h3>{{ movie.title }}</h3>
+{% if movie.trailer %}
+<a href="{{ movie.trailer }}" target="_blank" class="ott-trailer-btn">
+<i data-lucide="film"></i>
+</a>
+{% endif %}
+</div>
+<p class="ott-genre">{{ movie.genre }}</p>
+<p class="ott-language">{{ movie.language }}</p>
+<div class="ott-meta-row">
+<span>{{ movie.certificate or "UA" }}</span>
+<span>⭐ {{ movie.rating }}</span>
+<span>{{ movie.runtime }}</span>
+</div>
+<a href="{{ url_for('movie_detail', title=movie.title) }}" class="know-more-btn">
+Know More
+</a>
+</div>
+</div>
+</div>
+{% endfor %}
+</div>
+</section>
+</div>
+<script>
+lucide.createIcons();
+</script>
+<footer class="site-footer">
+  <div class="footer-content">
+
+    <div class="footer-brand">
+      <h2>Movie Universe</h2>
+      <p>Movie Recommendation System</p>
+    </div>
+
+    <nav class="footer-links">
+      <a href="/">Home</a>
+      <a href="/search">Search</a>
+      <a href="/profile">Profile</a>
+      <a href="/settings">Settings</a>
+      <a href="/help">Need Help?</a>
+    </nav>
+
+    <div class="footer-icons">
+      <!-- Email -->
+      <a href="mailto:atchakalasaisathwik@gmail.com" title="Email" aria-label="Email">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+
+      <!-- Mobile number -->
+      <a href="tel:9502132037" title="Call" aria-label="Call">
+        <i class="fa-solid fa-phone"></i>
+      </a>
+
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/sathwik-atchakala/" target="_blank"
+         rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin-in"></i>
+      </a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/sathwik529" target="_blank"
+         rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+    </div>
+    <p><a href="Mail To : atchakalasaisathwik@gmail.com">atchakalasaisathwik@gmail.com</a></p>
+    <p><a href="Mobile : +919502132037">+91 9502132037</a></p>
+  </div>  
+  <p class="footer-copy">&copy; 2026 Atchakala Sai Sathwik. All rights reserved.</p>
+</footer>
+</body>
+</html>

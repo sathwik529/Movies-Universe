@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Genre Preference</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="pref-page">
+<h1>Choose Your Favourite Genres</h1>
+<p>Select one or more genres</p>
+<form method="POST">
+<div class="pref-grid">
+
+<label class="pref-card"><input type="checkbox" name="genres" value="Action"><span>Action</span></label>
+<label class="pref-card"><input type="checkbox" name="genres" value="Adventure"><span>Adventure</span></label>
+<label class="pref-card"><input type="checkbox" name="genres" value="Animation"><span>Animation</span></label>
+<label class="pref-card"><input type="checkbox" name="genres" value="Comedy"><span>Comedy</span></label>
+<label class="pref-card"><input type="checkbox" name="genres" value="Crime"><span>Crime</span></label>
+<label class="pref-card"><input type="checkbox" name="genres" value="Documentary"><span>Documentary</span></label>
+<label class="pref-card"><input type="checkbox" name="genres" value="Drama"><span>Drama</span></label>
+<label class="pref-card"><input type="checkbox" name="genres" value="Fantasy"><span>Fantasy</span></label>
+<label class="pref-card"><input type="checkbox" name="genres" value="Horror"><span>Horror</span></label>
+<label class="pref-card"><input type="checkbox" name="genres" value="Mystery"><span>Mystery</span></label>
+<label class="pref-card"><input type="checkbox" name="genres" value="Romance"><span>Romance</span></label>
+<label class="pref-card"><input type="checkbox" name="genres" value="Sci-Fi"><span>Sci-Fi</span></label>
+<label class="pref-card"><input type="checkbox" name="genres" value="Thriller"><span>Thriller</span></label>
+<label class="pref-card"><input type="checkbox" name="genres" value="War"><span>War</span></label>
+<label class="pref-card"><input type="checkbox" name="genres" value="Western"><span>Western</span></label>
+<label class="pref-card"><input type="checkbox" name="genres" value="Musical"><span>Musical</span></label>
+</div>
+<button class="pref-submit">Submit</button>
+</form>
+</div>
+</body>
+</html>

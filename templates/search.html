@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Search Movies</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+</head>
+<body>
+
+<div class="search-page">
+
+<div class="search-top">
+
+<a href="/" class="search-back-btn">
+<i data-lucide="arrow-left"></i>
+Back
+</a>
+
+<form method="POST" class="search-page-form">
+
+<input
+type="text"
+name="query"
+placeholder="Search Movies, Genre and More..."
+value="{{query}}"
+autofocus>
+
+<div id="suggestionBox" class="suggestion-box"></div>
+
+<button type="submit"><i data-lucide="search"></i></button>
+
+</form>
+
+</div>
+<div class="search-history-row">
+
+    <span>Recent Searches</span>
+
+    <div id="historyChips" class="history-chips"></div>
+
+    <button
+        id="clearHistoryBtn"
+        class="clear-history-btn"
+        type="button">
+
+        Clear
+
+    </button>
+
+</div>
+
+<div class="filter-toolbar">
+
+<h2>Filters</h2>
+
+<div class="toolbar-sort">
+
+<button class="toolbar-sort-btn" id="sortBtn" type="button">
+    <i data-lucide="sliders-horizontal"></i>
+    Sort By
+    <i data-lucide="chevron-down"></i>
+</button>
+
+<div class="toolbar-sort-dropdown" id="sortDropdown">
+
+<label onclick="setSort('newest')">
+    <input type="radio" name="sortOption">
+    <i data-lucide="calendar-arrow-up"></i>
+    Newest
+</label>
+
+<label onclick="setSort('oldest')">
+    <input type="radio" name="sortOption">
+    <i data-lucide="calendar-arrow-down"></i>
+    Oldest
+</label>
+
+</div>
+
+</div>
+
+<button class="toolbar-chip" onclick="setSort('top_rated')">
+<i data-lucide="star"></i>
+Top Rated
+</button>
+
+<button class="toolbar-chip" onclick="setSort('trending')">
+<i data-lucide="flame"></i>
+Trending
+</button>
+
+<button class="toolbar-chip" onclick="setGenre('Family')">
+<i data-lucide="baby"></i>
+Family Entertainment
+</button>
+
+</div>
+
+
+<div class="search-layout">
+
+<aside class="filter-sidebar">
+<input type="hidden" id="sortFilter">
+
+<div class="hover-filter">
+<div class="filter-title">Genre <i data-lucide="chevron-down"></i></div>
+<div class="filter-options">
+<label><input type="checkbox" name="genre" value="Action"> Action</label>
+<label><input type="checkbox" name="genre" value="Comedy"> Comedy</label>
+<label><input type="checkbox" name="genre" value="Drama"> Drama</label>
+<label><input type="checkbox" name="genre" value="Thriller"> Thriller</label>
+<label><input type="checkbox" name="genre" value="Horror"> Horror</label>
+<label><input type="checkbox" name="genre" value="Romance"> Romance</label>
+<label><input type="checkbox" name="genre" value="Science Fiction"> Sci-Fi</label>
+<label><input type="checkbox" name="genre" value="Adventure"> Adventure</label>
+<label><input type="checkbox" name="genre" value="Animation"> Animation</label>
+</div>
+</div>
+
+
+<div class="hover-filter">
+<div class="filter-title">Language <i data-lucide="chevron-down"></i></div>
+<div class="filter-options">
+<label><input type="checkbox" name="language" value="EN"> English</label>
+<label><input type="checkbox" name="language" value="HI"> Hindi</label>
+<label><input type="checkbox" name="language" value="TE"> Telugu</label>
+<label><input type="checkbox" name="language" value="TA"> Tamil</label>
+<label><input type="checkbox" name="language" value="ML"> Malayalam</label>
+<label><input type="checkbox" name="language" value="KN"> Kannada</label>
+<label><input type="checkbox" name="language" value="JA"> Japanese</label>
+<label><input type="checkbox" name="language" value="KO"> Korean</label>
+</div>
+</div>
+
+
+<div class="hover-filter">
+<div class="filter-title">Release Year <i data-lucide="chevron-down"></i></div>
+<div class="filter-options">
+<label><input type="checkbox" name="year" value="2026"> 2026</label>
+<label><input type="checkbox" name="year" value="2025"> 2025</label>
+<label><input type="checkbox" name="year" value="2024"> 2024</label>
+<label><input type="checkbox" name="year" value="2023"> 2023</label>
+<label><input type="checkbox" name="year" value="2022"> 2022</label>
+<label><input type="checkbox" name="year" value="2021"> 2021</label>
+<label><input type="checkbox" name="year" value="2020"> 2020</label>
+<label><input type="checkbox" name="year" value="2019"> 2019</label>
+<label><input type="checkbox" name="year" value="2018"> 2018</label>
+</div>
+</div>
+
+
+<div class="hover-filter">
+<div class="filter-title">Rating <i data-lucide="chevron-down"></i></div>
+<div class="filter-options">
+<label><input type="radio" name="rating" value="9"> 9+ Rating</label>
+<label><input type="radio" name="rating" value="8"> 8+ Rating</label>
+<label><input type="radio" name="rating" value="7"> 7+ Rating</label>
+<label><input type="radio" name="rating" value="6"> 6+ Rating</label>
+</div>
+</div>
+
+
+<div class="hover-filter">
+<div class="filter-title">Duration <i data-lucide="chevron-down"></i></div>
+<div class="filter-options">
+<label><input type="radio" name="duration" value="short"> Below 90 min</label>
+<label><input type="radio" name="duration" value="medium"> 90 - 150 min</label>
+<label><input type="radio" name="duration" value="long"> Above 150 min</label>
+</div>
+</div>
+
+
+<div class="hover-filter">
+<div class="filter-title">Country <i data-lucide="chevron-down"></i></div>
+<div class="filter-options">
+<label><input type="checkbox" name="country" value="India"> India</label>
+<label><input type="checkbox" name="country" value="United States of America"> USA</label>
+<label><input type="checkbox" name="country" value="United Kingdom"> UK</label>
+<label><input type="checkbox" name="country" value="Japan"> Japan</label>
+<label><input type="checkbox" name="country" value="South Korea"> Korea</label>
+</div>
+</div>
+
+
+<div class="hover-filter">
+<div class="filter-title">Adult / 18+ <i data-lucide="chevron-down"></i></div>
+<div class="filter-options">
+<label><input type="radio" name="adult" value="exclude"> Exclude 18+</label>
+<label><input type="radio" name="adult" value="include"> Include 18+</label>
+</div>
+</div>
+
+
+<div class="hover-filter">
+<div class="filter-title">Actors / Director / Writer <i data-lucide="chevron-down"></i></div>
+<div class="filter-options">
+<input class="filter-text" id="actorFilter" placeholder="Actor name">
+<input class="filter-text" id="directorFilter" placeholder="Director name">
+<input class="filter-text" id="writerFilter" placeholder="Writer name">
+</div>
+</div>
+
+
+<button onclick="applyFilters()" class="apply-filter-btn">
+Apply Filters
+</button>
+
+<button onclick="resetFilters()" class="reset-filter-btn">
+Reset
+</button>
+
+</aside>
+
+
+<main class="search-results-area">
+
+{% if search_results %}
+
+<section class="search-section">
+
+<h2>Search Results</h2>
+
+<div class="poster-search-grid search-result-grid">
+
+{% for movie in search_results %}
+
+<div class="search-poster-card">
+
+<a href="{{ url_for('movie_detail', title=movie.title) }}">
+<img src="{{movie.poster}}">
+</a>
+
+<div class="ott-hover-card">
+
+    <img src="{{ movie.backdrop or movie.poster }}"
+         class="ott-hover-img">
+
+    <div class="ott-hover-content">
+
+        <div class="ott-title-row">
+
+            <h3>{{ movie.title }}</h3>
+
+            {% if movie.trailer %}
+            <a href="{{ movie.trailer }}"
+               target="_blank"
+               class="ott-trailer-btn">
+                <i data-lucide="film"></i>
+            </a>
+            {% endif %}
+
+        </div>
+
+        <p class="ott-genre">{{ movie.genre }}</p>
+
+        <p class="ott-language">{{ movie.language }}</p>
+
+        <div class="ott-meta-row">
+            <span>{{ movie.certificate or "Not Rated" }}</span>
+            <span>⭐ {{ movie.rating }}</span>
+            <span>{{ movie.runtime }}</span>
+        </div>
+
+        <a href="{{ url_for('movie_detail', title=movie.title) }}"
+           class="know-more-btn">
+            Know More
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+{% endif %}
+
+
+<section class="search-section">
+
+<h2>Top Trending Recommended Movies</h2>
+
+<div class="poster-search-grid" id="movieGrid">
+
+{% for movie in movies_list %}
+
+<div class="search-poster-card">
+
+<a href="{{ url_for('movie_detail', title=movie.title) }}">
+<img src="{{movie.poster}}">
+</a>
+
+<div class="ott-hover-card">
+
+    <img src="{{ movie.backdrop or movie.poster }}"
+         class="ott-hover-img">
+
+    <div class="ott-hover-content">
+
+        <div class="ott-title-row">
+
+            <h3>{{ movie.title }}</h3>
+
+            {% if movie.trailer %}
+            <a href="{{ movie.trailer }}"
+               target="_blank"
+               class="ott-trailer-btn">
+
+                <i data-lucide="film"></i>
+
+            </a>
+            {% endif %}
+
+        </div>
+
+        <p class="ott-genre">
+            {{ movie.genre }}
+        </p>
+
+        <p class="ott-language">
+            {{ movie.language }}
+        </p>
+
+        <div class="ott-meta-row">
+
+            <span>
+                {{ movie.certificate or 'U/A 13+' }}
+            </span>
+
+            <span>
+                ⭐ {{ movie.rating }}
+            </span>
+
+            <span>
+                {{ movie.runtime }}
+            </span>
+
+        </div>
+
+        <a
+        href="{{ url_for('movie_detail', title=movie.title) }}"
+        class="know-more-btn">
+
+            Know More
+
+        </a>
+
+        </div>
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+
+<div class="load-more-container">
+
+<button id="loadMoreBtn" class="load-more-btn">
+More
+<i data-lucide="chevron-down"></i>
+</button>
+
+</div>
+
+</main>
+
+</div>
+
+</div>
+<footer class="site-footer">
+  <div class="footer-content">
+
+    <div class="footer-brand">
+      <h2>Movie Universe</h2>
+      <p>Movie Recommendation System</p>
+    </div>
+
+    <nav class="footer-links">
+      <a href="/">Home</a>
+      <a href="/profile">Profile</a>
+      <a href="/settings">Settings</a>
+      <a href="/help">Need Help?</a>
+    </nav>
+
+    <div class="footer-icons">
+      <!-- Email -->
+      <a href="mailto:atchakalasaisathwik@gmail.com" title="Email" aria-label="Email">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+
+      <!-- Mobile number -->
+      <a href="tel:9502132037" title="Call" aria-label="Call">
+        <i class="fa-solid fa-phone"></i>
+      </a>
+
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/sathwik-atchakala/" target="_blank"
+         rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin-in"></i>
+      </a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/sathwik529" target="_blank"
+         rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+    </div>
+    <p><a href="Mail To : atchakalasaisathwik@gmail.com">atchakalasaisathwik@gmail.com</a></p>
+    <p><a href="Mobile : +919502132037">+91 9502132037</a></p>
+  </div>
+
+  <p class="footer-copy">&copy; 2026 Atchakala Sai Sathwik. All rights reserved.</p>
+</footer>
+
+<script>
+let currentStart = 40;
+
+function selectedValues(name){
+    return Array.from(
+        document.querySelectorAll(`input[name="${name}"]:checked`)
+    )
+    .map(input => input.value)
+    .join(",");
+}
+function setGenre(value){
+    document.querySelectorAll('input[name="genre"]').forEach(input => {
+        input.checked = input.value === value;
+    });
+
+    applyFilters();
+}
+function getFilters(){
+    return {
+        sort: document.getElementById("sortFilter").value,
+        genre: selectedValues("genre"),
+        language: selectedValues("language"),
+        year: selectedValues("year"),
+        rating: selectedValues("rating"),
+        duration: selectedValues("duration"),
+        country: selectedValues("country"),
+        adult: selectedValues("adult"),
+        actor: document.getElementById("actorFilter").value,
+        director: document.getElementById("directorFilter").value,
+        writer: document.getElementById("writerFilter").value
+    };
+}
+
+function setSort(value){
+    document.getElementById("sortFilter").value = value;
+    applyFilters();
+}
+
+function loadMovies(reset=false){
+
+    const button = document.getElementById("loadMoreBtn");
+
+    if(reset){
+        currentStart = 0;
+        document.getElementById("movieGrid").innerHTML = "";
+        button.style.display = "flex";
+    }
+
+    button.innerHTML = `Loading...`;
+    button.disabled = true;
+
+    const filters = getFilters();
+
+    const params = new URLSearchParams({
+        start: currentStart,
+        limit: reset ? 21 : 16,
+        sort: filters.sort,
+        genre: filters.genre,
+        language: filters.language,
+        year: filters.year,
+        rating: filters.rating,
+        duration: filters.duration,
+        country: filters.country,
+        adult: filters.adult,
+        actor: filters.actor,
+        director: filters.director,
+        writer: filters.writer
+    });
+
+    fetch(`/load-more-movies?${params.toString()}`)
+    .then(response => response.json())
+    .then(data => {
+
+        const grid = document.getElementById("movieGrid");
+
+        data.movies.forEach(movie => {
+
+            const card = document.createElement("div");
+            card.className = "search-poster-card";
+
+            card.innerHTML = `
+            <a href="/movie/${encodeURIComponent(movie.title)}">
+                <img src="${movie.poster}">
+            </a>
+
+            <div class="ott-hover-card">
+
+                <img src="${movie.backdrop || movie.poster}"
+                    class="ott-hover-img">
+
+                <div class="ott-hover-content">
+
+                    <div class="ott-title-row">
+
+                        <h3>${movie.title}</h3>
+
+                        ${movie.trailer ? `
+                        <a href="${movie.trailer}"
+                            target="_blank"
+                           class="ott-trailer-btn">
+
+                            <i data-lucide="film"></i>
+
+                        </a>
+                        ` : ''}
+
+                    </div>
+
+                    <p class="ott-genre">
+                        ${movie.genre}
+                    </p>
+
+                    <p class="ott-language">
+                        ${movie.language}
+                    </p>
+
+                    <div class="ott-meta-row">
+
+                        <span>${movie.certificate || "U/A 13+"}</span>
+
+                        <span>⭐ ${movie.rating}</span>
+
+                        <span>${movie.runtime}</span>
+
+                    </div>
+
+                    <a href="/movie/${encodeURIComponent(movie.title)}"
+                        class="know-more-btn">
+
+                        Know More
+
+                    </a>
+
+                </div>
+
+            </div>
+            `;
+
+            grid.appendChild(card);
+
+        });
+
+        currentStart = data.next_start;
+
+        if(data.has_more){
+            button.innerHTML = `More <i data-lucide="chevron-down"></i>`;
+            button.disabled = false;
+            lucide.createIcons();
+        }
+        else{
+            button.style.display = "none";
+        }
+
+    })
+    .catch(error => {
+        console.log(error);
+        button.innerHTML = `Try Again <i data-lucide="refresh-cw"></i>`;
+        button.disabled = false;
+        lucide.createIcons();
+    });
+
+}
+
+function applyFilters(){
+    loadMovies(true);
+}
+
+function resetFilters(){
+
+    document.querySelectorAll(".filter-sidebar input").forEach(input => {
+
+        if(input.type === "checkbox" || input.type === "radio"){
+            input.checked = false;
+        }
+        else{
+            input.value = "";
+        }
+
+    });
+
+    document.getElementById("sortFilter").value = "";
+
+    loadMovies(true);
+}
+
+document.getElementById("loadMoreBtn").addEventListener("click", function(){
+    loadMovies(false);
+});
+
+window.addEventListener("DOMContentLoaded", function(){
+    loadMovies(true);
+});
+
+document.getElementById("sortBtn").addEventListener("click", function(e){
+
+    e.stopPropagation();
+
+    document
+    .getElementById("sortDropdown")
+    .classList.toggle("show");
+
+});
+
+document.addEventListener("click", function(){
+
+    document
+    .getElementById("sortDropdown")
+    .classList.remove("show");
+
+});const searchInput = document.querySelector('input[name="query"]');
+const suggestionBox = document.getElementById("suggestionBox");
+const historyChips = document.getElementById("historyChips");
+const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
+let suggestionTimer;
+
+function getSearchHistory(){
+    return JSON.parse(localStorage.getItem("movieSearchHistory") || "[]");
+}
+
+function saveSearchHistory(query){
+
+    if(!query.trim()) return;
+
+    let history = getSearchHistory();
+
+    history = history.filter(item => item.toLowerCase() !== query.toLowerCase());
+    history.unshift(query);
+    history = history.slice(0, 6);
+
+    localStorage.setItem("movieSearchHistory", JSON.stringify(history));
+
+    renderSearchHistory();
+}
+
+function renderSearchHistory(){
+
+    if(!historyChips) return;
+
+    const history = getSearchHistory();
+
+    historyChips.innerHTML = "";
+
+    history.forEach(item => {
+
+        const chip = document.createElement("button");
+        chip.className = "history-chip";
+        chip.type = "button";
+
+        chip.innerHTML = `
+            <i data-lucide="clock"></i>
+            ${item}
+        `;
+
+        chip.addEventListener("click", function(){
+            searchInput.value = item;
+            saveSearchHistory(item);
+            document.querySelector(".search-page-form").submit();
+        });
+
+        historyChips.appendChild(chip);
+    });
+
+    lucide.createIcons();
+}
+
+if(searchInput && suggestionBox){
+
+    document.querySelector(".search-page-form").addEventListener("submit", function(){
+        saveSearchHistory(searchInput.value);
+    });
+
+    searchInput.addEventListener("input", function(){
+
+        clearTimeout(suggestionTimer);
+
+        const query = this.value.trim();
+
+        if(query.length < 2){
+            suggestionBox.innerHTML = "";
+            suggestionBox.style.display = "none";
+            return;
+        }
+
+        suggestionTimer = setTimeout(() => {
+
+            fetch(`/search-suggestions?q=${encodeURIComponent(query)}`)
+            .then(response => response.json())
+            .then(data => {
+
+                suggestionBox.innerHTML = "";
+
+                if(data.suggestions.length === 0){
+                    suggestionBox.style.display = "none";
+                    return;
+                }
+
+                data.suggestions.forEach(movie => {
+
+                    const item = document.createElement("div");
+                    item.className = "suggestion-item";
+
+                    item.innerHTML = `
+                        <img src="${movie.poster}">
+                        <div>
+                            <strong>${movie.title}</strong>
+                            <span>${movie.year}</span>
+                        </div>
+                    `;
+
+                    item.addEventListener("click", function(){
+                        searchInput.value = movie.title;
+                        suggestionBox.style.display = "none";
+                        saveSearchHistory(movie.title);
+                        document.querySelector(".search-page-form").submit();
+                    });
+
+                    suggestionBox.appendChild(item);
+                });
+
+                suggestionBox.style.display = "block";
+            });
+
+        }, 300);
+    });
+}
+
+if(clearHistoryBtn){
+    clearHistoryBtn.addEventListener("click", function(){
+        localStorage.removeItem("movieSearchHistory");
+        renderSearchHistory();
+    });
+}
+
+renderSearchHistory();
+
+lucide.createIcons();
+</script>
+
+</body>
+</html>

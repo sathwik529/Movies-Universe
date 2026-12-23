@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Settings</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+</head>
+<body>
+
+<div class="settings-page">
+
+<h1>Settings</h1>
+
+<div class="settings-search">
+<i data-lucide="search"></i>
+<input id="settingsSearch" type="text" placeholder="Search for a setting..." onkeyup="searchSettings()">
+</div>
+
+<div class="settings-list">
+
+<a class="settings-item" href="/profile">
+<i data-lucide="user"></i>
+<span>Account</span>
+<i data-lucide="chevron-right"></i>
+</a>
+
+<div class="settings-item" onclick="showMessage('Notifications feature will be added later')">
+<i data-lucide="bell"></i>
+<span>Notifications</span>
+<i data-lucide="chevron-right"></i>
+</div>
+
+<div class="settings-item" onclick="toggleMode()">
+<i data-lucide="moon-star"></i>
+<span>Appearance</span>
+<i data-lucide="chevron-right"></i>
+</div>
+
+<div class="settings-item" onclick="showMessage('Password and privacy settings will be added later')">
+<i data-lucide="shield"></i>
+<span>Privacy & Security</span>
+<i data-lucide="chevron-right"></i>
+</div>
+
+<div class="settings-item" onclick="showMessage('Website translation will be added at the end')">
+<i data-lucide="languages"></i>
+<span>Languages</span>
+<i data-lucide="chevron-right"></i>
+</div>
+
+<div class="settings-item" onclick="showMessage('Edit genre and language preferences will be added later')">
+<i data-lucide="film"></i>
+<span>Content Preferences</span>
+<i data-lucide="chevron-right"></i>
+</div>
+
+<a class="settings-item" href="/help">
+<i data-lucide="circle-help"></i>
+<span>Help & Support</span>
+<i data-lucide="chevron-right"></i>
+</a>
+
+<div class="settings-item" onclick="showMessage('Movie Universe is a personalized movie recommendation system')">
+<i data-lucide="info"></i>
+<span>About Movie Universe</span>
+<i data-lucide="chevron-right"></i>
+</div>
+
+<a class="settings-item logout-settings" href="/logout">
+<i data-lucide="log-out"></i>
+<span>Sign Out</span>
+<i data-lucide="chevron-right"></i>
+</a>
+
+</div>
+
+<p id="settingsMessage" class="settings-message"></p>
+
+</div>
+
+<script>
+function searchSettings(){
+    let input = document.getElementById("settingsSearch").value.toLowerCase();
+    let items = document.querySelectorAll(".settings-item");
+
+    items.forEach(function(item){
+        let text = item.innerText.toLowerCase();
+
+        if(text.includes(input)){
+            item.style.display = "flex";
+        }
+        else{
+            item.style.display = "none";
+        }
+    });
+}
+
+function showMessage(message){
+    document.getElementById("settingsMessage").innerText = message;
+}
+
+function toggleMode(){
+    document.body.classList.toggle("light-mode");
+    showMessage("Appearance mode changed");
+}
+
+lucide.createIcons();
+</script>
+<footer class="site-footer">
+  <div class="footer-content">
+
+    <div class="footer-brand">
+      <h2>Movie Universe</h2>
+      <p>Movie Recommendation System</p>
+    </div>
+
+    <nav class="footer-links">
+      <a href="/">Home</a>
+      <a href="/search">Search</a>
+      <a href="/profile">Profile</a>
+      <a href="/help">Need Help?</a>
+    </nav>
+
+    <div class="footer-icons">
+      <!-- Email -->
+      <a href="mailto:atchakalasaisathwik@gmail.com" title="Email" aria-label="Email">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+
+      <!-- Mobile number -->
+      <a href="tel:9502132037" title="Call" aria-label="Call">
+        <i class="fa-solid fa-phone"></i>
+      </a>
+
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/sathwik-atchakala/" target="_blank"
+         rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin-in"></i>
+      </a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/sathwik529" target="_blank"
+         rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+    </div>
+    <p><a href="Mail To : atchakalasaisathwik@gmail.com">atchakalasaisathwik@gmail.com</a></p>
+    <p><a href="Mobile : +919502132037">+91 9502132037</a></p>
+  </div>
+
+  <p class="footer-copy">&copy; 2026 Atchakala Sai Sathwik. All rights reserved.</p>
+</footer>
+</body>
+</html>

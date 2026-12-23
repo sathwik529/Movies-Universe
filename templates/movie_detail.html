@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>{{ movie.title }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+</head>
+
+<body>
+
+<div class="detail-page">
+
+<div class="detail-backdrop"
+style="background-image:url('{{ movie.backdrop if movie.backdrop else movie.poster }}')">
+
+<div class="detail-overlay">
+
+<a href="/search" class="detail-back-btn">
+<i data-lucide="arrow-left"></i>
+Back
+</a>
+
+<div class="detail-main">
+
+<img src="{{ movie.poster }}" class="detail-poster">
+
+<div class="detail-info">
+
+<h1>{{ movie.title }}</h1>
+
+<div class="detail-meta">
+<span>⭐ {{ movie.rating }}/10</span>
+<span>{{ movie.certificate }}</span>
+<span>{{ movie.runtime }}</span>
+<span>{{ movie.year }}</span>
+</div>
+
+<p class="detail-genre">{{ movie.genre }}</p>
+
+<p class="detail-language">
+Language: {{ movie.language }}
+</p>
+
+<p class="detail-release">
+Release Date: {{ movie.release_date }}
+</p>
+
+<div class="detail-actions">
+
+{% if movie.trailer %}
+<a href="{{ movie.trailer }}" target="_blank" class="detail-trailer-btn">
+<i data-lucide="play-circle"></i>
+Trailer
+</a>
+{% endif %}
+
+<a href="{{ url_for('add_favorite', title=movie.title) }}" class="detail-fav-btn">
+<i data-lucide="heart"></i>
+Favourite
+</a>
+
+<a href="{{ url_for('add_watch', title=movie.title) }}" class="detail-watch-btn">
+<i data-lucide="clock"></i>
+Watch Later
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="detail-content">
+
+<section class="detail-section">
+
+<h2>Overview</h2>
+
+<p class="detail-overview">
+{{ movie.overview }}
+</p>
+
+</section>
+
+
+{% if movie.top_cast %}
+
+<section class="detail-section">
+
+<h2>Top Cast</h2>
+
+<div class="people-row">
+
+{% for person in movie.top_cast %}
+
+<div class="person-card">
+
+<img src="{{ person.profile }}">
+
+<h4>{{ person.name }}</h4>
+
+{% if person.character %}
+<p>{{ person.character }}</p>
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+{% endif %}
+
+
+{% if movie.top_crew %}
+
+<section class="detail-section">
+
+<h2>Top Crew</h2>
+
+<div class="people-row">
+
+{% for person in movie.top_crew %}
+
+<div class="person-card">
+
+<img src="{{ person.profile }}">
+
+<h4>{{ person.name }}</h4>
+
+<p>{{ person.job }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+{% endif %}
+
+
+<section class="detail-section">
+
+<h2>Main Leads</h2>
+
+<div class="imdb-details-box">
+
+{% if movie.main_actor %}
+<div class="imdb-detail-row">
+<strong>Actor</strong>
+<span>{{ movie.main_actor }}</span>
+</div>
+{% endif %}
+
+{% if movie.main_actress %}
+<div class="imdb-detail-row">
+<strong>Actress</strong>
+<span>{{ movie.main_actress }}</span>
+</div>
+{% endif %}
+
+{% if movie.villain %}
+<div class="imdb-detail-row">
+<strong>Villain</strong>
+<span>{{ movie.villain }}</span>
+</div>
+{% endif %}
+
+{% if movie.director %}
+<div class="imdb-detail-row">
+<strong>Director</strong>
+<span>{{ movie.director }}</span>
+</div>
+{% endif %}
+
+{% if movie.writers %}
+<div class="imdb-detail-row">
+<strong>Writers</strong>
+<span>{{ movie.writers }}</span>
+</div>
+{% endif %}
+
+{% if movie.music_director %}
+<div class="imdb-detail-row">
+<strong>Music Director</strong>
+<span>{{ movie.music_director }}</span>
+</div>
+{% endif %}
+
+</div>
+
+</section>
+
+
+<section class="detail-section">
+
+<h2>Details</h2>
+
+<div class="imdb-details-box">
+
+{% if movie.tagline %}
+<div class="imdb-detail-row">
+<strong>Tagline</strong>
+<span>{{ movie.tagline }}</span>
+</div>
+{% endif %}
+
+{% if movie.genre %}
+<div class="imdb-detail-row">
+<strong>Genres</strong>
+<span>{{ movie.genre }}</span>
+</div>
+{% endif %}
+
+{% if movie.certificate %}
+<div class="imdb-detail-row">
+<strong>Certificate</strong>
+<span>{{ movie.certificate }}</span>
+</div>
+{% endif %}
+
+{% if movie.release_date %}
+<div class="imdb-detail-row">
+<strong>Release Date</strong>
+<span>{{ movie.release_date }}</span>
+</div>
+{% endif %}
+
+{% if movie.country %}
+<div class="imdb-detail-row">
+<strong>Country of Origin</strong>
+<span>{{ movie.country }}</span>
+</div>
+{% endif %}
+
+{% if movie.language %}
+<div class="imdb-detail-row">
+<strong>Language</strong>
+<span>{{ movie.language }}</span>
+</div>
+{% endif %}
+
+{% if movie.companies %}
+<div class="imdb-detail-row">
+<strong>Production Companies</strong>
+<span>{{ movie.companies }}</span>
+</div>
+{% endif %}
+
+</div>
+
+</section>
+
+
+{% if movie.budget or movie.revenue %}
+
+<section class="detail-section">
+
+<h2>Box Office</h2>
+
+<div class="imdb-details-box">
+
+{% if movie.budget %}
+<div class="imdb-detail-row">
+<strong>Budget</strong>
+<span>{{ movie.budget }}</span>
+</div>
+{% endif %}
+
+{% if movie.revenue %}
+<div class="imdb-detail-row">
+<strong>Revenue</strong>
+<span>{{ movie.revenue }}</span>
+</div>
+{% endif %}
+
+{% if movie.worldwide_collection %}
+<div class="imdb-detail-row">
+<strong>Worldwide Collection</strong>
+<span>{{ movie.worldwide_collection }}</span>
+</div>
+{% endif %}
+
+</div>
+
+</section>
+
+{% endif %}
+
+
+<section class="detail-section">
+
+<h2>Tech Specs</h2>
+
+<div class="imdb-details-box">
+
+{% if movie.runtime %}
+<div class="imdb-detail-row">
+<strong>Runtime</strong>
+<span>{{ movie.runtime }}</span>
+</div>
+{% endif %}
+
+</div>
+
+</section>
+
+
+{% if similar_movies %}
+
+<section class="detail-section">
+
+<h2>Similar Movies</h2>
+
+<div class="detail-movie-row">
+
+{% for smovie in similar_movies %}
+
+<div class="detail-small-card">
+
+<a href="{{ url_for('movie_detail', title=smovie.title) }}">
+<img src="{{ smovie.poster }}">
+</a>
+
+<h4>{{ smovie.title }}</h4>
+
+<p>⭐ {{ smovie.rating }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+{% endif %}
+
+
+{% if recommended_movies %}
+
+<section class="detail-section">
+
+<h2>Recommended Movies</h2>
+
+<div class="detail-movie-row">
+
+{% for rmovie in recommended_movies %}
+
+<div class="detail-small-card">
+
+<a href="{{ url_for('movie_detail', title=rmovie.title) }}">
+<img src="{{ rmovie.poster }}">
+</a>
+
+<h4>{{ rmovie.title }}</h4>
+
+<p>⭐ {{ rmovie.rating }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+{% endif %}
+
+</div>
+
+</div>
+<footer class="site-footer">
+  <div class="footer-content">
+
+    <div class="footer-brand">
+      <h2>Movie Universe</h2>
+      <p>Movie Recommendation System</p>
+    </div>
+
+    <nav class="footer-links">
+    <a href="/home">Home</a>
+      <a href="/search">Search</a>
+      <a href="/profile">Profile</a>
+      <a href="/settings">Settings</a>
+      <a href="/help">Need Help?</a>
+    </nav>
+
+    <div class="footer-icons">
+      <!-- Email -->
+      <a href="mailto:atchakalasaisathwik@gmail.com" title="Email" aria-label="Email">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+
+      <!-- Mobile number -->
+      <a href="tel:9502132037" title="Call" aria-label="Call">
+        <i class="fa-solid fa-phone"></i>
+      </a>
+
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/sathwik-atchakala/" target="_blank"
+         rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin-in"></i>
+      </a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/sathwik529" target="_blank"
+         rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+    </div>
+    <p><a href="Mail To : atchakalasaisathwik@gmail.com">atchakalasaisathwik@gmail.com</a></p>
+    <p><a href="Mobile : +919502132037">+91 9502132037</a></p>
+  </div>
+
+  <p class="footer-copy">&copy; 2026 Atchakala Sai Sathwik. All rights reserved.</p>
+</footer>
+<script>
+lucide.createIcons();
+</script>
+
+</body>
+</html>
