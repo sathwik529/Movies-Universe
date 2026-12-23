@@ -105,26 +105,6 @@ def get_movie_data(title):
 
         certification = "Not Rated"
 
-        try:
-            release_response = requests.get(
-                f"{TMDB_BASE_URL}/movie/{movie_id}/release_dates",
-                params={"api_key": TMDB_API_KEY},
-                timeout=10
-            ).json()
-
-            for country in release_response.get("results", []):
-                if country.get("iso_3166_1") == "IN":
-                    for release in country.get("release_dates", []):
-                        cert = release.get("certification")
-
-                        if cert:
-                            certification = cert
-                            break
-                    break
-
-        except:
-            pass
-
         runtime_minutes = details.get("runtime") or 0
 
         if runtime_minutes:
@@ -318,6 +298,7 @@ def genre_movies(keyword, limit=20):
     return make_cards(matched)
 
 
+
 @app.route("/", methods=["GET", "POST"])
 def home():
 
@@ -337,6 +318,7 @@ def home():
                 data = get_movie_data(i["title"])
                 i.update(data)
 
+    user_data = None
     home_sections = {}
 
     if "user" in session:
@@ -345,33 +327,32 @@ def home():
         if user_data:
             selected_genres = user_data.get("genres", [])
 
-            for genre in selected_genres[:4]:
-                home_sections[f"Recommended {genre} Movies For You"] = genre_movies(genre)
+            for genre in selected_genres[:2]:
+                home_sections[
+                    f"Recommended {genre} Movies For You"
+                ] = genre_movies(genre, limit=5)
 
     home_sections.update({
-        "Newly Added": make_cards(new_df["title"].head(20).tolist()),
-        "Comedy Movies": genre_movies("Comedy"),
-        "Thriller Movies": genre_movies("Thriller"),
+        "Newly Added": make_cards(
+            new_df["title"].head(5).tolist()
+        ),
+
+        "Comedy Movies": genre_movies("Comedy", limit=5),
+
+        "Thriller Movies": genre_movies("Thriller", limit=5),
+
         "Popular Movies": make_cards([
             "The Dark Knight",
             "Avatar",
             "Titanic",
             "Jurassic World",
-            "The Avengers",
-            "Forrest Gump",
-            "Inception",
-            "Interstellar",
-            "Gladiator",
-            "The Prestige"
+            "The Avengers"
         ]),
-        "Classic Dramas": genre_movies("Drama"),
-        "Action Movies": genre_movies("Action")
+
+        "Classic Dramas": genre_movies("Drama", limit=5),
+
+        "Action Movies": genre_movies("Action", limit=5)
     })
-
-    user_data = None
-
-    if "user" in session:
-        user_data = users.find_one({"email": session["user"]})
 
     return render_template(
         "home.html",
