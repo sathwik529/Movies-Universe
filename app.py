@@ -1,3 +1,9 @@
+import os
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
+
 from flask import Flask, render_template, request, redirect, url_for, session
 from flask_caching import Cache
 from recommender import recommend, new_df, movies
@@ -6,25 +12,39 @@ from datetime import datetime
 from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
 import requests
-import os
 import time
 
 app = Flask(__name__)
+
+# Flask configuration
+app.secret_key = os.getenv("SECRET_KEY")
+
+if not app.secret_key:
+    raise ValueError("SECRET_KEY is missing from .env")
+
+# Cache configuration
 cache = Cache(app, config={
     "CACHE_TYPE": "SimpleCache",
     "CACHE_DEFAULT_TIMEOUT": 300
 })
-app.secret_key = ""
 
+# Upload configuration
 UPLOAD_FOLDER = "static/uploads"
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
 
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-TMDB_API_KEY = ""
-TMDB_BASE_URL = ""
-TMDB_IMAGE_URL = ""
+# TMDB configuration
+TMDB_API_KEY = os.getenv("TMDB_API_KEY")
+TMDB_BASE_URL = os.getenv("TMDB_BASE_URL", "https://api.themoviedb.org/3")
+TMDB_IMAGE_URL = os.getenv(
+    "TMDB_IMAGE_URL",
+    "https://image.tmdb.org/t/p/w500"
+)
+
+if not TMDB_API_KEY:
+    raise ValueError("TMDB_API_KEY is missing from .env")
 
 def allowed_file(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
@@ -1141,6 +1161,4 @@ def load_more_movies():
     }
 
 if __name__ == "__main__":
-    app.run(debug=True)
-
-    
+    app.run(debug=False)
